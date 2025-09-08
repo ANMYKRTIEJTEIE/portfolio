@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ayman Ahmed — Portfolio</title>
+  <meta name="description" content="Ayman Ahmed — AI & Frontend Developer Portfolio" />
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      /* Dark-mode (default) variables */
+      --bg1: #1e3a8a;
+      --bg2: #9333ea;
+      --glass: rgba(0, 0, 0, .55);
+      --card: rgba(22, 22, 22, .75);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #facc15;
+      --border: #263142;
+      --ink: #0b1020;
+
+      /* UI helpers */
+      --btn-text: #000;       /* text on accent buttons (dark) */
+      --input-bg: #0b1020;
+      --input-text: #e5e7eb;
+      --modal-bg: var(--ink);
+      --tab-active: #0f172a;
+      --knob: #ffffff;
+    }
+
+    /* Light mode overrides */
+    .light-mode {
+      --bg1: #f9fafb;
+      --bg2: #e5e7eb;
+      --glass: rgba(255, 255, 255, .65);
+      --card: rgba(255, 255, 255, .95);
+      --text: #0b1220;
+      --muted: #4b5563;
+      --accent: #2563eb;
+      --border: #d1d5db;
+      --ink: #ffffff;
+
+      --btn-text: #ffffff;
+      --input-bg: #ffffff;
+      --input-text: #111827;
+      --modal-bg: #ffffff;
+      --tab-active: rgba(37,99,235,0.12);
+      --knob: #ffffff;
+    }
+
+    * { box-sizing: border-box; transition: background 0.28s ease, color 0.28s ease, border-color 0.28s ease; }
+    html, body { height: 100% }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      color: var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    a { color: inherit; text-decoration: none }
+
+    .wrap { min-height: 100vh; display: grid; grid-template-columns: 1fr; gap: 20px; padding: 24px; }
+    @media (min-width: 1024px) { .wrap { grid-template-columns: 320px 1fr; } }
+
+    .glass {
+      background: var(--glass);
+      backdrop-filter: saturate(140%) blur(9px);
+      -webkit-backdrop-filter: saturate(140%) blur(9px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .sidebar { padding: 22px; text-align: center }
+    .avatar { width: 140px; height: 140px; border-radius: 18px; object-fit: cover; display: block; margin: 0 auto 14px }
+    .name { font-size: 1.65rem; font-weight: 800; margin: 6px 0; color: var(--text) }
+    .role { color: var(--accent); font-weight: 800; margin-bottom: 14px; }
+
+    .contact { list-style: none; padding: 0; margin: 16px 0; text-align: left; font-size: .95rem }
+    .contact li { padding: 8px 10px; border-radius: 10px; display: flex; gap: 10px; align-items: center; color: var(--text) }
+    .contact li span { color: var(--muted) }
+
+    .social { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap }
+    .btn { display: inline-block; background: var(--accent); color: var(--btn-text); padding: 10px 16px; border-radius: 10px; font-weight: 800; text-decoration: none; border: 0; transition: transform .18s, opacity .18s; }
+    .btn:hover { transform: translateY(-2px); opacity: .95 }
+
+    .main { padding: 0 }
+
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; position: sticky; top: 0;
+      background: var(--glass); z-index: 1000; backdrop-filter: saturate(140%) blur(9px);
+    }
+    .tab-btn { border: 1px solid var(--border); background: transparent; color: var(--text); padding: 10px 14px; border-radius: 12px; font-weight: 800; cursor: pointer }
+    .tab-btn.active { background: var(--tab-active); color: var(--text) }
+
+    .panel { display: none; padding: 20px }
+    .panel.active { display: block }
+
+    h2.section-title { font-size: 1.4rem; margin: 4px 0 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px }
+    p.lead { color: var(--text); line-height: 1.7 }
+    .muted { color: var(--muted) }
+
+    .grid { display: grid; gap: 14px }
+    .grid-2 { grid-template-columns: 1fr }
+    @media (min-width: 700px) { .grid-2 { grid-template-columns: repeat(2, 1fr) } }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+    }
+    .card h3 { margin: 6px 0 8px; color: var(--text) }
+    .card i { font-size: 2rem; color: var(--accent); margin-bottom: 8px }
+    .card img { width:100%; border-radius:12px; margin-bottom:10px; }
+
+    .item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px }
+    .item .title { font-weight: 800; color: var(--text) }
+
+    .bar { height: 10px; background: var(--tab-active); border-radius: 999px; overflow: hidden; border: 1px solid var(--border) }
+    .bar > span { display: block; height: 100%; background: linear-gradient(90deg, #fbbf24, #fde047) }
+
+    .modal { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); display: none; align-items: center; justify-content: center; padding: 20px }
+    .modal.open { display: flex }
+    .modal-card { background: var(--modal-bg); border: 1px solid var(--border); color: var(--text); border-radius: 16px; max-width: 900px; width: 100%; overflow: hidden }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--border) }
+    .modal-body { padding: 14px }
+
+    form { display: grid; gap: 10px }
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--input-text);
+    }
+    textarea { min-height: 120px; resize: vertical }
+    .submit { background: var(--accent); color: var(--btn-text); font-weight: 800; border: none; cursor: pointer; padding: 10px 14px; border-radius: 10px }
+
+    .foot { padding: 14px; text-align: center; color: var(--muted) }
+
+    /* ========== Theme Switch (fixed top-right) ========== */
+    .theme-switch-wrapper {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 2200;
+      display: flex;
+      align-items: center;
+    }
+
+    .switch {
+      position: relative;
+      width: 62px;
+      height: 34px;
+      display: inline-block;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; position:absolute; left:-9999px; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(0,0,0,0.04));
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 4px;
+      transition: background 0.28s, border-color 0.28s;
+    }
+    .slider::before {
+      content: "";
+      height: 26px;
+      width: 26px;
+      background: var(--knob);
+      border-radius: 50%;
+      box-shadow: 0 6px 12px rgba(2,6,23,0.3);
+      transition: transform 0.28s cubic-bezier(.2,.9,.3,1), background 0.28s;
+      transform: translateX(0);
+    }
+    .slider .icon {
+      position: absolute;
+      font-size: 13px;
+      color: var(--muted);
+      transition: opacity 0.18s ease, color 0.18s ease;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .slider .icon.moon { left: 8px; opacity: 1; }
+    .slider .icon.sun  { right: 8px; opacity: 0; }
+
+    /* When checked => light mode */
+    .switch input:checked + .slider {
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02));
+      border-color: var(--border);
+    }
+    .switch input:checked + .slider::before {
+      transform: translateX(28px);
+    }
+    .switch input:checked + .slider .icon.moon { opacity: 0; }
+    .switch input:checked + .slider .icon.sun { opacity: 1; color: var(--accent); }
+
+    /* small responsiveness */
+    @media (max-width: 480px) {
+      .theme-switch-wrapper { right: 12px; top: 12px }
+      .switch { width: 54px; height: 30px }
+      .slider::before { height: 22px; width: 22px }
+      .switch input:checked + .slider::before { transform: translateX(24px); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Theme switch -->
+  <div class="theme-switch-wrapper">
+    <label class="switch" aria-label="تبديل وضع الواجهة">
+      <input type="checkbox" id="themeToggle" />
+      <span class="slider" role="presentation">
+        <span class="icon moon"><i class="fas fa-moon"></i></span>
+        <span class="icon sun"><i class="fas fa-sun"></i></span>
+      </span>
+    </label>
+  </div>
+
+  <div class="wrap">
+    <!-- Sidebar -->
+    <aside class="sidebar glass">
+      <img class="avatar" src="WhatsApp Image 2025-04-22 at 00.11.22_3525fe2d.jpg" alt="avatar" />
+      <div class="name">Ayman Ahmed</div>
+      <div class="role">Ai | Machine Learning </div>
+      <ul class="contact">
+        <li>📧 <span>mamamamp35@gmail.com</span></li>
+        <li>📞 <span>+20 11 4967 9990</span></li>
+        <li>📍 <span>Beni Suef, Egypt</span></li>
+      </ul>
+      <div class="social">
+        <a class="btn" href="#contact">Hire me</a>
+        <a class="btn" href="#portfolio">See work</a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <section class="main glass">
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="about">About</button>
+        <button class="tab-btn" data-tab="resume">Resume</button>
+        <button class="tab-btn" data-tab="portfolio">Portfolio</button>
+        <button class="tab-btn" data-tab="contact">Contact</button>
+      </div>
+
+      <!-- Panels -->
+      <div id="about" class="panel active">
+        <h2 class="section-title">About me</h2>
+        <p>A passionate machine learning developer. I use Python and libraries like scikit-learn to solve real-world problems. For example, my last project was a sentiment analysis model for customer reviews, which helps companies better understand their customers.</p>
+        
+        <div class="grid grid-4">
+          <div class="card">
+            <i class="fas fa-brain"></i>
+            <h3>AI</h3>
+            <p>Worked on AI models, chatbots, and interactive platforms.</p>
+          </div>
+          <div class="card">
+            <i class="fas fa-robot"></i>
+            <h3>Machine Learning</h3>
+            <p>Aiming to specialize in AI & Machine Learning for real-world impact.</p>
+          </div>
+          <div class="card">
+            <i class="fas fa-mobile-alt"></i>
+            <h3>Mobile Apps</h3>
+            <p>Professional development of applications for iOS and Android.</p>
+          </div>
+          <div class="card">
+            <i class="fab fa-python"></i>
+            <h3>Python</h3>
+            <p>Proficient in utilizing Python libraries for data analysis, machine learning, and automation tasks.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="resume" class="panel">
+        <h2 class="section-title">Resume</h2>
+        <h3>Objective</h3>
+        <p>Computer engineer seeking a challenging position in Artificial Intelligence and Machine Learning to leverage my technical skills.</p>
+        
+        <h3>Education</h3>
+        <p>Faculty of Engineering, May University, Cairo - October 2022</p>
+
+        <h3>Experience & Internships</h3>
+        <ul>
+          <li><strong>WE Telecom Egypt:</strong> AI Internship, May 2024</li>
+          <li><strong>ITI:</strong> Programming Internship, August 2024</li>
+          <li><strong>Eyoth:</strong> Data Analysis Internship, February 2025</li>
+        </ul>
+
+        <h3>Projects</h3>
+        <ul>
+          <li>Sign Language Recognition: Developed a model using computer vision.</li>
+          <li>Online Chatbot: Created a customer support chatbot.</li>
+          <li>Online Quiz Platform: Built an interactive quiz system.</li>
+          <li>Medical Robot: Designed a prototype for medical assistance.</li>
+        </ul>
+      </div>
+
+      <div id="portfolio" class="panel">
+        <h2 class="section-title">Portfolio</h2>
+        <div class="grid grid-2">
+          <div class="card">
+            
+            <h3>Sign Language Recognition</h3>
+            <p>Developed a model using computer vision to recognize sign language gestures.</p>
+          </div>
+          <div class="card">
+            <img src="WhatsApp Image 2025-09-06 at 16.30.33_ba9d8812.jpg" alt="Medical Robot">
+            <h3>Online Chatbot</h3>
+            <p>Created a customer support chatbot capable of answering queries efficiently.</p>
+          </div>
+          <div class="card">
+            <img src="WhatsApp Image 2025-09-06 at 16.33.34_0541dcd9.jpg" alt="Medical Robot">
+            <h3>Online Quiz Platform</h3>
+            <p>Built an interactive online quiz system for education and fun.</p>
+          </div>
+          <div class="card">
+            
+            <h3>Medical Robot</h3>
+            <p>Designed a prototype robot to assist in basic medical tasks.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="contact" class="panel">
+        <h2 class="section-title">Contact</h2>
+        <form onsubmit="return fakeSubmit(event)">
+          <input type="text" name="name" placeholder="Your Name" required />
+          <input type="email" name="email" placeholder="Your Email" required />
+          <textarea name="message" placeholder="Your Message" required></textarea>
+          <button type="submit" class="submit">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <footer class="foot">© <span id="year"></span> Ayman Ahmed — All rights reserved.</footer>
+
+  <script>
+    // Tabs switching
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+    tabs.forEach(btn => btn.addEventListener('click', () => {
+      tabs.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      location.hash = btn.dataset.tab;
+    }));
+    const openHash = () => {
+      const id = (location.hash || '').replace('#', '');
+      const target = document.querySelector(`.tab-btn[data-tab="${id}"]`);
+      if (target) { target.click() }
+    };
+    window.addEventListener('load', openHash);
+    window.addEventListener('hashchange', openHash);
+
+    // Demo submit
+    function fakeSubmit(e) { e.preventDefault(); alert('Thanks! Your message has been recorded (demo).'); return false }
+
+    // Year auto
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ========== Theme switch logic ========== */
+    const toggle = document.getElementById('themeToggle');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const saved = localStorage.getItem('theme');
+
+    // Decide initial theme:
+    if (saved) {
+      if (saved === 'light') document.body.classList.add('light-mode');
+      else document.body.classList.remove('light-mode');
+    } else {
+      // no saved preference -> use system preference (light if not dark)
+      if (!prefersDark) document.body.classList.add('light-mode');
+      else document.body.classList.remove('light-mode');
+    }
+
+    // checkbox checked means LIGHT mode (so knob to right = sun)
+    toggle.checked = document.body.classList.contains('light-mode');
+
+    toggle.addEventListener('change', (e) => {
+      if (e.target.checked) {
+        document.body.classList.add('light-mode');
+        localStorage.setItem('theme', 'light');
+      } else {
+        document.body.classList.remove('light-mode');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    // keep a listener if system preference changes (optional)
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', e => {
+        const saved2 = localStorage.getItem('theme');
+        if (!saved2) { // only react if user didn't set explicit preference
+          if (e.matches) {
+            document.body.classList.remove('light-mode');
+            toggle.checked = false;
+          } else {
+            document.body.classList.add('light-mode');
+            toggle.checked = true;
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
